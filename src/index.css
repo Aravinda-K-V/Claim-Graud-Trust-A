@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 220 25% 8%;
+    --foreground: 210 100% 98%;
+
+    --card: 220 20% 12%;
+    --card-foreground: 210 100% 98%;
+
+    --popover: 220 22% 10%;
+    --popover-foreground: 210 100% 98%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 220 25% 8%;
+
+    --secondary: 271 76% 53%;
+    --secondary-foreground: 210 100% 98%;
+
+    --muted: 220 15% 20%;
+    --muted-foreground: 217 20% 65%;
+
+    --accent: 217 91% 60%;
+    --accent-foreground: 220 25% 8%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 100% 98%;
+
+    --border: 220 20% 18%;
+    --input: 220 20% 18%;
+    --ring: 217 91% 60%;
+
+    --radius: 0.75rem;
+
+    --gradient-primary: linear-gradient(135deg, hsl(217 91% 60%) 0%, hsl(271 76% 53%) 100%);
+    --gradient-card: linear-gradient(135deg, hsl(220 20% 12% / 0.8) 0%, hsl(220 20% 15% / 0.6) 100%);
+    --glow-primary: 0 0 30px hsl(217 91% 60% / 0.5);
+    --glow-secondary: 0 0 30px hsl(271 76% 53% / 0.5);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 220 25% 8%;
+    --foreground: 210 100% 98%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    background: linear-gradient(180deg, hsl(var(--background)) 0%, hsl(220 25% 5%) 100%);
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply backdrop-blur-xl bg-card/50 border border-white/10;
+    background: var(--gradient-card);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  }
+
+  .glow-effect {
+    transition: var(--transition-smooth);
+  }
+
+  .glow-effect:hover {
+    box-shadow: var(--glow-primary);
+  }
+
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .particle-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: hsl(var(--primary) / 0.3);
+    border-radius: 50%;
+    animation: float-particle 8s ease-in-out infinite;
+  }
+
+  @keyframes float-particle {
+    0%, 100% { transform: translateY(0) translateX(0); opacity: 0.3; }
+    50% { transform: translateY(-100px) translateX(50px); opacity: 0.6; }
+  }
+
+  .hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px -10px hsl(var(--primary) / 0.4);
+  }
+
+  .status-badge {
+    @apply px-3 py-1 rounded-full text-xs font-medium;
+    transition: all 0.3s ease;
+  }
+
+  .status-badge.fraud {
+    @apply bg-red-500/20 text-red-400;
+    box-shadow: 0 0 20px hsl(0 72% 51% / 0.3);
+  }
+
+  .status-badge.suspicious {
+    @apply bg-yellow-500/20 text-yellow-400;
+    box-shadow: 0 0 20px hsl(45 93% 47% / 0.3);
+  }
+
+  .status-badge.verified {
+    @apply bg-green-500/20 text-green-400;
+    box-shadow: 0 0 20px hsl(142 76% 36% / 0.3);
+  }
+
+  .status-badge.review {
+    @apply bg-blue-500/20 text-blue-400;
+    box-shadow: 0 0 20px hsl(217 91% 60% / 0.3);
+  }
+}
